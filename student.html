@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Dashboard</title>
+<link rel="stylesheet" href="style2.css">
+</head>
+
+<body>
+
+<h2>Student Dashboard</h2>
+
+<div class="summary">
+
+<div class="card">
+<h3>Total</h3>
+<p id="total"></p>
+</div>
+
+<div class="card">
+<h3>Completed</h3>
+<p id="completed"></p>
+</div>
+
+<div class="card">
+<h3>Pending</h3>
+<p id="pending"></p>
+</div>
+</div>
+
+<div id="taskContainer"></div>
+
+
+<script>
+
+let tasks=[
+{
+title:"UI Design",
+desc:"Create login page",
+due:"30 Mar",
+status:"Pending"
+},
+
+{
+title:"JS Validation",
+desc:"Check email format",
+due:"2 Apr",
+status:"In Progress"
+},
+
+{
+title:"Dashboard",
+desc:"Create summary cards",
+due:"5 Apr",
+status:"Completed"
+}
+];
+
+function showTasks(){
+
+let container=document.getElementById("taskContainer");
+container.innerHTML="";
+
+let completed=0;
+let pending=0;
+
+tasks.forEach((t,i)=>{
+
+let color="pending";
+
+if(t.status=="In Progress")
+color="progress";
+
+if(t.status=="Completed"){
+color="completed";
+completed++;
+}
+
+if(t.status=="Pending")
+pending++;
+
+container.innerHTML+=`
+
+<div class="task ${color}">
+
+<h3>${t.title}</h3>
+
+<p>${t.desc}</p>
+
+<p>Due: ${t.due}</p>
+
+<select onchange="changeStatus(${i},this.value)">
+
+<option ${t.status=="Pending"?"selected":""}>
+Pending
+</option>
+
+<option ${t.status=="In Progress"?"selected":""}>
+In Progress
+</option>
+
+<option ${t.status=="Completed"?"selected":""}>
+Completed
+</option>
+
+</select>
+
+</div>
+
+`;
+
+});
+
+document.getElementById("total").innerText=tasks.length;
+
+document.getElementById("completed").innerText=completed;
+
+document.getElementById("pending").innerText=pending;
+
+}
+
+
+function changeStatus(index,value){
+
+tasks[index].status=value;
+
+showTasks();
+
+}
+
+showTasks();
+
+</script>
+
+</body>
+</html>

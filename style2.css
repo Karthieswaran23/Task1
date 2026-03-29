@@ -1,0 +1,48 @@
+
+body{
+font-family:Arial;
+margin:20px;
+background:whitesmoke;
+}
+
+
+.summary{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.card{
+padding:15px;
+background:white;
+border-radius:8px;
+box-shadow:0 0 5px gray;
+width:150px;
+text-align:center;
+}
+
+
+.task{
+margin-top:20px;
+padding:15px;
+border-radius:10px;
+color:black;
+}
+
+select{
+margin-top:10px;
+padding:5px;
+}
+
+.pending{
+     background:rgb(230, 241, 66); 
+    }
+
+.progress{
+     background:rgb(91, 222, 211);
+     }
+
+.completed{
+     background:rgb(117, 243, 117);
+     }
+

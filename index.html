@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+<h2>Login</h2>
+
+<input type="text" id="email" placeholder="Enter Email">
+
+<input type="password" id="password" placeholder="Enter Password">
+
+<select id="role">
+<option value="">Select Role</option>
+<option value="student">Student</option>
+<option value="mentor">Mentor</option>
+</select>
+
+<button onclick="login()">Login</button>
+
+<p class="error" id="error"></p>
+
+</div>
+
+
+<script>
+
+function login(){
+
+let email=document.getElementById("email").value;
+let password=document.getElementById("password").value;
+let role=document.getElementById("role").value;
+let error=document.getElementById("error");
+
+let emailPattern=/^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+if(email=="" || password=="" || role==""){
+error.innerText="All fields required";
+return;
+}
+
+if(!email.match(emailPattern)){
+error.innerText="Invalid email format";
+return;
+}
+
+if(role=="student"){
+window.location="student.html";
+}
+
+else{
+window.location="mentor.html";
+}
+
+}
+
+</script>
+</body>
+</html>
